@@ -44,81 +44,87 @@ export const InputWorkbench: React.FC<InputWorkbenchProps> = ({
   return (
     <section
       aria-label="Discharge Summary Input Workbench"
-      className="bg-white border border-cyan-200 rounded-xl shadow-xs p-5 no-print"
+      className="bento-card p-5 sm:p-6 h-full flex flex-col justify-between gap-4 no-print"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-        <div>
-          <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-            <FileText className="w-5 h-5 text-cyan-700" aria-hidden="true" />
-            1. Discharge Summary Input
-          </h2>
-          <p className="text-sm text-slate-600">
-            Choose a sample clinical case, paste discharge notes, or upload a .txt / .pdf summary.
-          </p>
-        </div>
+      <div className="space-y-4">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="flex items-start gap-3">
+            <div className="w-10 h-10 rounded-2xl bg-[#EAF1FB] text-[#0E7490] flex items-center justify-center shrink-0">
+              <FileText className="w-5 h-5" aria-hidden="true" />
+            </div>
+            <div>
+              <h2 className="text-lg font-bold tracking-tight text-[#181A1B]">
+                Discharge Summary Input
+              </h2>
+              <p className="text-xs text-[#555961] mt-0.5">
+                Pick a clinical sample, paste hospital discharge text, or upload a .txt / .pdf.
+              </p>
+            </div>
+          </div>
 
-        <div className="flex items-center gap-2">
           <span
-            className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full border ${
+            className={`inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full border shrink-0 ${
               geminiConfigured
-                ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                : 'bg-cyan-50 text-cyan-900 border-cyan-200'
+                ? 'bg-[#E7F6EE] text-[#047857] border-[#B6E4CB]'
+                : 'bg-[#F7F6F3] text-[#181A1B] border-[#E6E4DF]'
             }`}
           >
-            <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
-            {geminiConfigured ? 'Hybrid AI + Deterministic Ready' : 'Offline Deterministic Mode'}
+            <ShieldCheck className="w-3.5 h-3.5 text-[#0E7490]" aria-hidden="true" />
+            {geminiConfigured ? 'Hybrid AI + Deterministic' : 'Offline Deterministic Ready'}
           </span>
         </div>
+
+        {/* Sample Case Selector Pills */}
+        <div>
+          <span className="block text-[11px] font-bold uppercase tracking-wider text-[#555961] mb-2">
+            Sample Clinical Cases
+          </span>
+          <div className="flex flex-wrap gap-2">
+            {samples.map((s) => {
+              const active = selectedSampleId === s.id;
+              return (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => onSelectSample(s)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors ${
+                    active
+                      ? 'bg-[#0E7490] text-white border-[#0E7490]'
+                      : 'bg-[#F7F6F3] text-[#181A1B] border-[#E6E4DF] hover:bg-[#EFECE6]'
+                  }`}
+                >
+                  {s.condition}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div>
+          <label htmlFor="discharge-input" className="sr-only">
+            Discharge summary text
+          </label>
+          <textarea
+            id="discharge-input"
+            value={summaryText}
+            onChange={(e) => onChangeText(e.target.value)}
+            rows={10}
+            placeholder="Paste hospital discharge summary here..."
+            className="w-full rounded-2xl border border-[#E6E4DF] bg-[#F7F6F3] p-3.5 text-[13px] leading-relaxed text-[#181A1B] font-mono-audit focus:bg-white focus:border-[#0891B2] focus:outline-none transition-colors"
+          />
+        </div>
+
+        {error && (
+          <div
+            role="alert"
+            className="rounded-2xl border border-red-300 bg-red-50 px-3.5 py-2.5 text-sm font-medium text-red-800"
+          >
+            {error}
+          </div>
+        )}
       </div>
 
-      {/* Sample Case Selector Pills */}
-      <div className="mb-3">
-        <span className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-2">
-          Sample Discharge Summaries
-        </span>
-        <div className="flex flex-wrap gap-2">
-          {samples.map((s) => {
-            const active = selectedSampleId === s.id;
-            return (
-              <button
-                key={s.id}
-                type="button"
-                onClick={() => onSelectSample(s)}
-                className={`px-3 py-1.5 rounded-lg text-sm font-semibold border transition-colors ${
-                  active
-                    ? 'bg-cyan-700 text-white border-cyan-700'
-                    : 'bg-slate-50 text-slate-800 border-slate-300 hover:bg-cyan-50 hover:border-cyan-400'
-                }`}
-              >
-                {s.condition}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      <label htmlFor="discharge-input" className="sr-only">
-        Discharge summary text
-      </label>
-      <textarea
-        id="discharge-input"
-        value={summaryText}
-        onChange={(e) => onChangeText(e.target.value)}
-        rows={8}
-        placeholder="Paste hospital discharge summary here..."
-        className="w-full rounded-lg border border-slate-300 bg-slate-50 p-3 text-sm text-slate-900 font-mono-audit focus:bg-white focus:border-cyan-600 focus:outline-none"
-      />
-
-      {error && (
-        <div
-          role="alert"
-          className="mt-3 rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-sm font-medium text-red-800"
-        >
-          {error}
-        </div>
-      )}
-
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="pt-1 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-3">
           <input
             ref={fileInputRef}
@@ -131,20 +137,20 @@ export const InputWorkbench: React.FC<InputWorkbenchProps> = ({
             type="button"
             onClick={() => fileInputRef.current?.click()}
             disabled={loading}
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-sm font-semibold text-slate-800 hover:bg-slate-100 disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#E6E4DF] bg-[#F7F6F3] text-xs font-bold text-[#181A1B] hover:bg-[#EFECE6] disabled:opacity-50 transition-colors"
           >
-            <Upload className="w-4 h-4 text-cyan-700" aria-hidden="true" />
+            <Upload className="w-3.5 h-3.5 text-[#0E7490]" aria-hidden="true" />
             Upload .txt / .pdf
           </button>
 
-          <label className="inline-flex items-center gap-2 text-sm text-slate-700 select-none">
+          <label className="inline-flex items-center gap-2 text-xs font-medium text-[#555961] select-none cursor-pointer">
             <input
               type="checkbox"
               checked={useLlm}
               onChange={(e) => onToggleLlm(e.target.checked)}
-              className="w-4 h-4 accent-cyan-700 rounded"
+              className="w-4 h-4 accent-[#0E7490] rounded"
             />
-            <span>Allow Gemini assist (when key configured)</span>
+            <span>Allow Gemini assist (when key set)</span>
           </label>
         </div>
 
@@ -152,10 +158,10 @@ export const InputWorkbench: React.FC<InputWorkbenchProps> = ({
           type="button"
           onClick={onGenerate}
           disabled={loading || summaryText.trim().length < 10}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-cyan-700 text-white text-sm font-bold hover:bg-cyan-800 disabled:opacity-50 transition-colors"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0E7490] text-white text-xs sm:text-sm font-bold hover:bg-[#155E75] disabled:opacity-50 transition-colors shadow-xs"
         >
           <Sparkles className="w-4 h-4" aria-hidden="true" />
-          {loading ? 'Generating Verified Plan...' : 'Generate Patient Care Plan'}
+          {loading ? 'Verifying & Generating...' : 'Generate Patient Care Plan'}
         </button>
       </div>
     </section>

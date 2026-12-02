@@ -77,12 +77,14 @@ export const AudioPlayerBar: React.FC<AudioPlayerBarProps> = ({ scriptEn, script
   };
 
   return (
-    <div className="bg-cyan-50/70 border border-cyan-200 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 no-print">
-      <div className="flex items-center gap-2.5">
-        <Volume2 className="w-5 h-5 text-cyan-700" aria-hidden="true" />
+    <div className="bento-card px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 no-print">
+      <div className="flex items-center gap-3">
+        <div className="w-9 h-9 rounded-xl bg-[#EAF1FB] text-[#0E7490] flex items-center justify-center shrink-0">
+          <Volume2 className="w-4 h-4" aria-hidden="true" />
+        </div>
         <div>
-          <p className="text-sm font-bold text-slate-900">Listen to Your Care Plan</p>
-          <p className="text-xs text-slate-600">
+          <p className="text-sm font-bold text-[#181A1B]">Listen to Your Care Plan</p>
+          <p className="text-xs text-[#555961]">
             Spoken narration in clear English and Hindi for patients and caregivers
             {engineLabel ? ` (${engineLabel})` : ''}.
           </p>
@@ -94,18 +96,18 @@ export const AudioPlayerBar: React.FC<AudioPlayerBarProps> = ({ scriptEn, script
           type="button"
           onClick={() => handlePlay('en')}
           disabled={loadingLang !== null}
-          className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold border transition-colors ${
+          className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold border transition-colors ${
             playingLang === 'en'
-              ? 'bg-cyan-700 text-white border-cyan-700'
-              : 'bg-white text-slate-900 border-slate-300 hover:bg-cyan-100'
+              ? 'bg-[#0E7490] text-white border-[#0E7490]'
+              : 'bg-[#F7F6F3] text-[#181A1B] border-[#E6E4DF] hover:bg-[#EFECE6]'
           }`}
         >
           {loadingLang === 'en' ? (
-            <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+            <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
           ) : playingLang === 'en' ? (
-            <Square className="w-4 h-4" aria-hidden="true" />
+            <Square className="w-3.5 h-3.5" aria-hidden="true" />
           ) : (
-            <Volume2 className="w-4 h-4 text-cyan-700" aria-hidden="true" />
+            <Volume2 className="w-3.5 h-3.5 text-[#0E7490]" aria-hidden="true" />
           )}
           {playingLang === 'en' ? 'Stop English' : 'Listen (English)'}
         </button>
@@ -114,25 +116,27 @@ export const AudioPlayerBar: React.FC<AudioPlayerBarProps> = ({ scriptEn, script
           type="button"
           onClick={() => handlePlay('hi')}
           disabled={loadingLang !== null}
-          className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold font-hi border transition-colors ${
+          className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold font-hi border transition-colors ${
             playingLang === 'hi'
-              ? 'bg-cyan-700 text-white border-cyan-700'
-              : 'bg-white text-slate-900 border-slate-300 hover:bg-cyan-100'
+              ? 'bg-[#0E7490] text-white border-[#0E7490]'
+              : 'bg-[#F7F6F3] text-[#181A1B] border-[#E6E4DF] hover:bg-[#EFECE6]'
           }`}
         >
           {loadingLang === 'hi' ? (
-            <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+            <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
           ) : playingLang === 'hi' ? (
-            <Square className="w-4 h-4" aria-hidden="true" />
+            <Square className="w-3.5 h-3.5" aria-hidden="true" />
           ) : (
-            <Volume2 className="w-4 h-4 text-cyan-700" aria-hidden="true" />
+            <Volume2 className="w-3.5 h-3.5 text-[#0E7490]" aria-hidden="true" />
           )}
           {playingLang === 'hi' ? 'रोकें (हिन्दी)' : 'सुनें (हिन्दी)'}
         </button>
       </div>
 
       {statusError && (
-        <p className="w-full text-xs text-red-700 font-medium">{statusError}</p>
+        <p role="alert" className="w-full text-xs text-red-700 font-medium">
+          {statusError}
+        </p>
       )}
     </div>
   );
