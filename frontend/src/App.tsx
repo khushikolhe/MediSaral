@@ -1,0 +1,264 @@
+import React, { useEffect, useState } from 'react';
+import {
+  BarChart3,
+  CalendarDays,
+  ClipboardCheck,
+  HeartPulse,
+  Languages,
+  Printer,
+  Sheet,
+} from 'lucide-react';
+import { fetchHealth, fetchSamples, generateCarePlan, uploadSummaryFile } from './api';
+import { AuditBanner } from './components/AuditBanner';
+import { AudioPlayerBar } from './components/AudioPlayerBar';
+import { CarePlanView } from './components/CarePlanView';
+import { FridgeSheet } from './components/FridgeSheet';
+import { InputWorkbench } from './components/InputWorkbench';
+import { JudgeEvalDashboard } from './components/JudgeEvalDashboard';
+import { TimetableView } from './components/TimetableView';
+import type { CarePlanResponse, LanguageMode, SampleCase } from './types';
+
+type ActiveTab = 'careplan' | 'fridge' | 'timetable' | 'eval';
+
+export const App: React.FC = () => {
+  const [samples, setSamples] = useState<SampleCase[]>([]);
+  const [selectedSampleId, setSelectedSampleId] = useState<string>('');
+  const [summaryText, setSummaryText] = useState<string>('');
+  const [useLlm, setUseLlm] = useState<boolean>(true);
+  const [geminiConfigured, setGeminiConfigured] = useState<boolean>(false);
+  const [plan, setPlan] = useState<CarePlanResponse | null>(null);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [error, setError] = useState<string | null>(null);
+  const [langMode, setLangMode] = useState<LanguageMode>('bilingual');
+  const [activeTab, setActiveTab] = useState<ActiveTab>('careplan');
+
+  useEffect(() => {
+    const init = async () => {
+      try {
+        const [healthRes, samplesRes] = await Promise.all([fetchHealth(), fetchSamples()]);
+        setGeminiConfigured(Boolean(healthRes.gemini_configured));
+        setSamples(samplesRes);
+        if (samplesRes.length > 0) {
+          const first = samplesRes[0];
+          setSelectedSampleId(first.id);
+          setSummaryText(first.summary_text);
+          setLoading(true);
+          const generated = await generateCarePlan(first.summary_text, first.id, true);
+          setPlan(generated);
+        }
+      } catch (err) {
+        setError(err instanceof Error ? err.message : 'Unable to connect to backend API');
+      } finally {
+        setLoading(false);
+      }
+    };
+    void init();
+  }, []);
+
+  const handleSelectSample = async (sample: SampleCase) => {
+    setSelectedSampleId(sample.id);
+    setSummaryText(sample.summary_text);
+    setError(null);
+    setLoading(true);
+    try {
+      const generated = await generateCarePlan(sample.summary_text, sample.id, useLlm);
+      setPlan(generated);
+      if (activeTab === 'eval') setActiveTab('careplan');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to generate care plan');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleGenerate = async () => {
+    setError(null);
+    setLoading(true);
+    try {
+      const generated = await generateCarePlan(
+        summaryText,
+        selectedSampleId || 'custom',
+        useLlm,
+      );
+      setPlan(generated);
+      if (activeTab === 'eval') setActiveTab('careplan');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to generate care plan');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleUploadFile = async (file: File) => {
+    setError(null);
+    setLoading(true);
+    try {
+      const generated = await uploadSummaryFile(file, useLlm);
+      setSelectedSampleId('');
+      setSummaryText(generated.source_text);
+      setPlan(generated);
+      if (activeTab === 'eval') setActiveTab('careplan');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'File upload failed');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-50 text-slate-900">
+      {/* Top App Bar */}
+      <header className="bg-white border-b border-cyan-200 sticky top-0 z-20 no-print">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-cyan-700 text-white flex items-center justify-center shrink-0">
+              <HeartPulse className="w-6 h-6" aria-hidden="true" />
+            </div>
+            <div>
+              <h1 className="text-xl font-bold tracking-tight text-slate-950">
+                MediSaral <span className="text-sm font-semibold text-cyan-800">(HC-02)</span>
+              </h1>
+              <p className="text-xs text-slate-600">
+                Discharge Summary to Verified English &amp; Hindi Patient Care Plan
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {/* Language Mode Switcher */}
+            <div
+              role="group"
+              aria-label="Care plan language"
+              className="inline-flex items-center rounded-lg border border-slate-300 bg-slate-100 p-0.5"
+            >
+              <Languages className="w-4 h-4 text-slate-600 mx-2" aria-hidden="true" />
+              {(
+                [
+                  { id: 'en', label: 'English' },
+                  { id: 'hi', label: 'हिन्दी' },
+                  { id: 'bilingual', label: 'Bilingual' },
+                ] as const
+              ).map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setLangMode(opt.id)}
+                  className={`px-2.5 py-1 rounded-md text-xs font-bold transition-colors ${
+                    langMode === opt.id
+                      ? 'bg-cyan-700 text-white'
+                      : 'text-slate-700 hover:text-slate-950'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+
+            {plan && (
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-cyan-700 text-cyan-800 bg-cyan-50 hover:bg-cyan-100 text-xs font-bold"
+              >
+                <Printer className="w-4 h-4" aria-hidden="true" />
+                Print A4 Sheet
+              </button>
+            )}
+          </div>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+        <InputWorkbench
+          samples={samples}
+          selectedSampleId={selectedSampleId}
+          summaryText={summaryText}
+          useLlm={useLlm}
+          loading={loading}
+          geminiConfigured={geminiConfigured}
+          error={error}
+          onSelectSample={handleSelectSample}
+          onChangeText={(txt) => {
+            setSummaryText(txt);
+            if (selectedSampleId) setSelectedSampleId('');
+          }}
+          onToggleLlm={setUseLlm}
+          onGenerate={handleGenerate}
+          onUploadFile={handleUploadFile}
+        />
+
+        {/* View Navigation Tabs */}
+        <nav
+          aria-label="Output Views"
+          className="flex flex-wrap gap-2 border-b border-slate-200 pb-2 no-print"
+        >
+          {(
+            [
+              { id: 'careplan', label: 'Patient Care Plan', Icon: ClipboardCheck },
+              { id: 'fridge', label: 'A4 Fridge Sheet', Icon: Sheet },
+              { id: 'timetable', label: '7-Day Timetable', Icon: CalendarDays },
+              { id: 'eval', label: 'Judge Eval Dashboard', Icon: BarChart3 },
+            ] as const
+          ).map(({ id, label, Icon }) => {
+            const active = activeTab === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setActiveTab(id)}
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-bold border transition-colors ${
+                  active
+                    ? 'bg-cyan-700 text-white border-cyan-700'
+                    : 'bg-white text-slate-800 border-slate-300 hover:bg-cyan-50'
+                }`}
+              >
+                <Icon className="w-4 h-4" aria-hidden="true" />
+                {label}
+              </button>
+            );
+          })}
+        </nav>
+
+        {/* Active Panel */}
+        {activeTab === 'eval' ? (
+          <JudgeEvalDashboard />
+        ) : plan ? (
+          <div className="space-y-5">
+            <AuditBanner
+              faithfulness={plan.faithfulness}
+              readability={plan.readability}
+              modeUsed={plan.mode_used}
+            />
+
+            <AudioPlayerBar
+              scriptEn={plan.audio_script_en}
+              scriptHi={plan.audio_script_hi}
+            />
+
+            {activeTab === 'careplan' && <CarePlanView plan={plan} langMode={langMode} />}
+            {activeTab === 'fridge' && <FridgeSheet plan={plan} langMode={langMode} />}
+            {activeTab === 'timetable' && (
+              <TimetableView timetable={plan.timetable} langMode={langMode} />
+            )}
+
+            {/* Ensure A4 Fridge Sheet prints cleanly even when another tab is active */}
+            {activeTab !== 'fridge' && (
+              <div className="hidden print:block">
+                <FridgeSheet plan={plan} langMode={langMode} hideToolbar />
+              </div>
+            )}
+          </div>
+        ) : (
+          <div className="bg-white border border-slate-200 rounded-xl p-8 text-center text-slate-600 no-print">
+            {loading
+              ? 'Analyzing discharge summary and verifying clinical faithfulness...'
+              : 'Select a sample case or paste a discharge summary above to generate a verified care plan.'}
+          </div>
+        )}
+      </main>
+    </div>
+  );
+};
+
+export default App;

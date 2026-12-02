@@ -17,6 +17,7 @@ frontend/node_modules/
 frontend/dist/
 node_modules/
 dist/
+*.tsbuildinfo
 
 # Generated evaluation & audio outputs
 reports/
