@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+node_modules/
+dist/
+
+# Generated evaluation & audio outputs
+reports/
+*.mp3
+*.wav
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
