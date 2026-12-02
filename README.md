@@ -6,22 +6,6 @@
 
 ---
 
-## Table of Contents
-
-- [About the Project](#about-the-project)
-- [Problem Statement](#problem-statement)
-- [Key Features](#key-features)
-- [How It Works](#how-it-works)
-- [Safety and Reliability](#safety-and-reliability)
-- [Technology Stack](#technology-stack)
-- [Project Structure](#project-structure)
-- [Evaluation and Testing](#evaluation-and-testing)
-- [Development Roadmap](#development-roadmap)
-- [Getting Started](#getting-started)
-- [License](#license)
-
----
-
 ## About the Project
 
 **MediSaral** is an AI-assisted healthcare prototype designed to translate dense, jargon-heavy hospital discharge summaries into structured, easy-to-read care plans for patients and family caregivers.
@@ -142,33 +126,4 @@ As defined in [`docs/PRD.md`](./docs/PRD.md), MediSaral will be evaluated agains
 *(Benchmark scripts, gold-standard examples, and automated unit/integration tests are not yet present in the repository.)*
 
 ---
-
-## Development Roadmap
-
-| Phase | Scope | Status |
-| :--- | :--- | :--- |
-| **Phase 0: Planning & Design** | PRD (`PRD.md`), User Flows (`USER_FLOWS.md`), Use Cases (`USE_CASES.md`), Edge Cases (`EDGE_CASES.md`) | ✅ Completed |
-| **Phase 1: Data & Extraction** | Glossary/drug table ingestion, Pydantic JSON schema, document/OCR extraction, deterministic abbreviation mapper | ⏳ In Progress / Planned |
-| **Phase 2: Generation & Evaluation** | Class 8 English simplification, regional language translation, independent verification gate, `evaluate.py` benchmarking | 📋 Planned |
-| **Phase 3: Fridge Sheet & UI** | Single-page A4 printable template, Side-by-Side Audit View, Verification Banner | 📋 Planned |
-| **Phase 4: Stretch & Demo** | 7-day medicine timetable, regional TTS audio playback, Cardiac/Maternity/Diabetes demo cases | 📋 Planned |
-
----
-
-## Getting Started
-
-**Development is currently in progress.** This repository presently contains the product requirements and system design documentation only—application source code, dependency files, and runtime setup scripts have not yet been added.
-
-To explore the project design in the meantime:
-1. Start with [`docs/PRD.md`](./docs/PRD.md) for product goals, functional requirements, and constraints.
-2. Review [`docs/USER_FLOWS.md`](./docs/USER_FLOWS.md) and [`docs/USE_CASES.md`](./docs/USE_CASES.md) for system workflows and user interactions.
-3. Check [`docs/EDGE_CASES.md`](./docs/EDGE_CASES.md) for clinical safety rules and failure handling.
-
-Setup and local run instructions will be added here once the initial implementation is committed.
-
----
-
-## License
-
-No `LICENSE` file is currently present in this repository. Licensing terms are **To be decided**.
 
