@@ -32,24 +32,24 @@ export const FridgeSheet: React.FC<FridgeSheetProps> = ({
   return (
     <div className="space-y-4">
       {!hideToolbar && (
-        <div className="bento-card p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 no-print">
+        <div className="healix-card p-5 flex flex-wrap items-center justify-between gap-3 no-print">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-[#EAF1FB] text-[#0E7490] flex items-center justify-center shrink-0">
-              <Printer className="w-4 h-4" aria-hidden="true" />
+            <div className="w-10 h-10 rounded-full bg-[#EAF2FD] text-[#257CE2] flex items-center justify-center shrink-0">
+              <Printer className="w-5 h-5" aria-hidden="true" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-[#181A1B]">
+              <h3 className="font-display text-xl text-[#102347]">
                 One-Page A4 Fridge Sheet
               </h3>
-              <p className="text-xs text-[#555961]">
-                Designed for high-visibility home display on a refrigerator or bedside table. Prints cleanly onto 1 A4 sheet.
+              <p className="text-xs text-[#4B5B76]">
+                High-contrast home chart formatted for a refrigerator or bedside table. Prints cleanly onto 1 A4 page.
               </p>
             </div>
           </div>
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0E7490] text-white text-xs sm:text-sm font-bold hover:bg-[#155E75] transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-[3px] bg-[#102347] text-white text-xs sm:text-sm font-bold hover:bg-[#1E3A6E] transition-colors"
           >
             <Printer className="w-4 h-4" aria-hidden="true" />
             Print A4 Fridge Sheet

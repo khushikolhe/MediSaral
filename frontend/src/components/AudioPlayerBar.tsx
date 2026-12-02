@@ -5,9 +5,14 @@ import { fetchAudioOrFallback } from '../api';
 interface AudioPlayerBarProps {
   scriptEn: string;
   scriptHi: string;
+  compact?: boolean;
 }
 
-export const AudioPlayerBar: React.FC<AudioPlayerBarProps> = ({ scriptEn, scriptHi }) => {
+export const AudioPlayerBar: React.FC<AudioPlayerBarProps> = ({
+  scriptEn,
+  scriptHi,
+  compact = false,
+}) => {
   const [playingLang, setPlayingLang] = useState<'en' | 'hi' | null>(null);
   const [loadingLang, setLoadingLang] = useState<'en' | 'hi' | null>(null);
   const [engineLabel, setEngineLabel] = useState<string>('');
@@ -77,17 +82,29 @@ export const AudioPlayerBar: React.FC<AudioPlayerBarProps> = ({ scriptEn, script
   };
 
   return (
-    <div className="bento-card px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 no-print">
-      <div className="flex items-center gap-3">
-        <div className="w-9 h-9 rounded-xl bg-[#EAF1FB] text-[#0E7490] flex items-center justify-center shrink-0">
+    <div
+      className={
+        compact
+          ? 'flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-[#ECEAE4] no-print'
+          : 'bento-card px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 no-print'
+      }
+    >
+      <div className="flex items-center gap-2.5">
+        <div className="w-8 h-8 rounded-xl bg-[#EAF1FB] text-[#0F6274] flex items-center justify-center shrink-0">
           <Volume2 className="w-4 h-4" aria-hidden="true" />
         </div>
         <div>
-          <p className="text-sm font-bold text-[#181A1B]">Listen to Your Care Plan</p>
-          <p className="text-xs text-[#555961]">
-            Spoken narration in clear English and Hindi for patients and caregivers
-            {engineLabel ? ` (${engineLabel})` : ''}.
+          <p className="text-xs font-bold text-[#181A1B]">
+            Listen to Spoken Care Guide
+            {engineLabel ? (
+              <span className="font-normal text-[#52565E]"> ({engineLabel})</span>
+            ) : null}
           </p>
+          {!compact && (
+            <p className="text-xs text-[#52565E]">
+              Clear voice narration in English and Hindi for patients and caregivers.
+            </p>
+          )}
         </div>
       </div>
 
@@ -96,10 +113,10 @@ export const AudioPlayerBar: React.FC<AudioPlayerBarProps> = ({ scriptEn, script
           type="button"
           onClick={() => handlePlay('en')}
           disabled={loadingLang !== null}
-          className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold border transition-colors ${
+          className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors ${
             playingLang === 'en'
-              ? 'bg-[#0E7490] text-white border-[#0E7490]'
-              : 'bg-[#F7F6F3] text-[#181A1B] border-[#E6E4DF] hover:bg-[#EFECE6]'
+              ? 'bg-[#0F6274] text-white border-[#0F6274]'
+              : 'bg-[#F7F6F3] text-[#181A1B] border-[#E5E3DD] hover:bg-[#EFECE6]'
           }`}
         >
           {loadingLang === 'en' ? (
@@ -107,7 +124,7 @@ export const AudioPlayerBar: React.FC<AudioPlayerBarProps> = ({ scriptEn, script
           ) : playingLang === 'en' ? (
             <Square className="w-3.5 h-3.5" aria-hidden="true" />
           ) : (
-            <Volume2 className="w-3.5 h-3.5 text-[#0E7490]" aria-hidden="true" />
+            <Volume2 className="w-3.5 h-3.5 text-[#0F6274]" aria-hidden="true" />
           )}
           {playingLang === 'en' ? 'Stop English' : 'Listen (English)'}
         </button>
@@ -116,10 +133,10 @@ export const AudioPlayerBar: React.FC<AudioPlayerBarProps> = ({ scriptEn, script
           type="button"
           onClick={() => handlePlay('hi')}
           disabled={loadingLang !== null}
-          className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold font-hi border transition-colors ${
+          className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold font-hi border transition-colors ${
             playingLang === 'hi'
-              ? 'bg-[#0E7490] text-white border-[#0E7490]'
-              : 'bg-[#F7F6F3] text-[#181A1B] border-[#E6E4DF] hover:bg-[#EFECE6]'
+              ? 'bg-[#0F6274] text-white border-[#0F6274]'
+              : 'bg-[#F7F6F3] text-[#181A1B] border-[#E5E3DD] hover:bg-[#EFECE6]'
           }`}
         >
           {loadingLang === 'hi' ? (
@@ -127,7 +144,7 @@ export const AudioPlayerBar: React.FC<AudioPlayerBarProps> = ({ scriptEn, script
           ) : playingLang === 'hi' ? (
             <Square className="w-3.5 h-3.5" aria-hidden="true" />
           ) : (
-            <Volume2 className="w-3.5 h-3.5 text-[#0E7490]" aria-hidden="true" />
+            <Volume2 className="w-3.5 h-3.5 text-[#0F6274]" aria-hidden="true" />
           )}
           {playingLang === 'hi' ? 'रोकें (हिन्दी)' : 'सुनें (हिन्दी)'}
         </button>

@@ -7,26 +7,30 @@ import {
   Languages,
   Printer,
   Sheet,
+  ShieldCheck,
 } from 'lucide-react';
-import { fetchHealth, fetchSamples, generateCarePlan, uploadSummaryFile } from './api';
+import { fetchSamples, generateCarePlan, uploadSummaryFile } from './api';
 import { AuditBanner } from './components/AuditBanner';
-import { AudioPlayerBar } from './components/AudioPlayerBar';
-import { BentoClinicalStats } from './components/BentoClinicalStats';
 import { CarePlanView } from './components/CarePlanView';
 import { FridgeSheet } from './components/FridgeSheet';
-import { InputWorkbench } from './components/InputWorkbench';
+import { HealixHero } from './components/HealixHero';
 import { JudgeEvalDashboard } from './components/JudgeEvalDashboard';
 import { TimetableView } from './components/TimetableView';
 import type { CarePlanResponse, LanguageMode, SampleCase } from './types';
 
-type ActiveTab = 'careplan' | 'fridge' | 'timetable' | 'eval';
+type ActiveTab = 'careplan' | 'timetable' | 'fridge' | 'eval';
+
+const NAV_TABS = [
+  { id: 'careplan', label: 'Care Plan', Icon: ClipboardCheck },
+  { id: 'timetable', label: '7-Day Schedule', Icon: CalendarDays },
+  { id: 'fridge', label: 'A4 Fridge Sheet', Icon: Sheet },
+  { id: 'eval', label: 'Audit Report', Icon: BarChart3 },
+] as const;
 
 export const App: React.FC = () => {
   const [samples, setSamples] = useState<SampleCase[]>([]);
   const [selectedSampleId, setSelectedSampleId] = useState<string>('');
   const [summaryText, setSummaryText] = useState<string>('');
-  const [useLlm, setUseLlm] = useState<boolean>(true);
-  const [geminiConfigured, setGeminiConfigured] = useState<boolean>(false);
   const [plan, setPlan] = useState<CarePlanResponse | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
@@ -34,10 +38,11 @@ export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<ActiveTab>('careplan');
 
   useEffect(() => {
+    let active = true;
     const init = async () => {
       try {
-        const [healthRes, samplesRes] = await Promise.all([fetchHealth(), fetchSamples()]);
-        setGeminiConfigured(Boolean(healthRes.gemini_configured));
+        const samplesRes = await fetchSamples();
+        if (!active) return;
         setSamples(samplesRes);
         if (samplesRes.length > 0) {
           const first = samplesRes[0];
@@ -45,15 +50,20 @@ export const App: React.FC = () => {
           setSummaryText(first.summary_text);
           setLoading(true);
           const generated = await generateCarePlan(first.summary_text, first.id, true);
+          if (!active) return;
           setPlan(generated);
         }
       } catch (err) {
+        if (!active) return;
         setError(err instanceof Error ? err.message : 'Unable to connect to backend API');
       } finally {
-        setLoading(false);
+        if (active) setLoading(false);
       }
     };
     void init();
+    return () => {
+      active = false;
+    };
   }, []);
 
   const handleSelectSample = async (sample: SampleCase) => {
@@ -62,7 +72,7 @@ export const App: React.FC = () => {
     setError(null);
     setLoading(true);
     try {
-      const generated = await generateCarePlan(sample.summary_text, sample.id, useLlm);
+      const generated = await generateCarePlan(sample.summary_text, sample.id, true);
       setPlan(generated);
       if (activeTab === 'eval') setActiveTab('careplan');
     } catch (err) {
@@ -79,7 +89,7 @@ export const App: React.FC = () => {
       const generated = await generateCarePlan(
         summaryText,
         selectedSampleId || 'custom',
-        useLlm,
+        true,
       );
       setPlan(generated);
       if (activeTab === 'eval') setActiveTab('careplan');
@@ -94,7 +104,7 @@ export const App: React.FC = () => {
     setError(null);
     setLoading(true);
     try {
-      const generated = await uploadSummaryFile(file, useLlm);
+      const generated = await uploadSummaryFile(file, true);
       setSelectedSampleId('');
       setSummaryText(generated.source_text);
       setPlan(generated);
@@ -106,38 +116,57 @@ export const App: React.FC = () => {
     }
   };
 
+  const jumpToSection = (sectionId: string) => {
+    window.requestAnimationFrame(() => {
+      const el = document.getElementById(sectionId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  };
+
   return (
-    <div className="min-h-screen bg-[#F3F2EE] text-[#181A1B]">
-      {/* Floating Bento Navigation Header */}
-      <header className="sticky top-0 z-20 pt-3 px-4 sm:px-6 no-print">
-        <div className="max-w-7xl mx-auto bento-card rounded-2xl px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3 bg-white/95 backdrop-blur-md">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-[#EAF1FB] border border-[#D4E3F8] text-[#0E7490] flex items-center justify-center shrink-0">
-              <HeartPulse className="w-5 h-5" aria-hidden="true" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-lg sm:text-xl font-bold tracking-tight text-[#181A1B]">
-                  MediSaral
-                </h1>
-                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#E7F6EE] text-[#047857]">
-                  HC-02
-                </span>
-              </div>
-              <p className="text-xs text-[#555961]">
-                Discharge Summary to Verified English &amp; Hindi Care Plan
-              </p>
-            </div>
+    <div className="min-h-screen flex flex-col bg-[#F6FAFE] text-[#102347]">
+      {/* Clean Healix-Inspired Header (Widened Canvas: max-w-[1440px]) */}
+      <header className="sticky top-0 z-30 bg-[#EAF3FC]/95 backdrop-blur-md border-b border-[#DCE7F3] no-print">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-3.5 flex flex-wrap items-center justify-between gap-4">
+          {/* Wordmark */}
+          <div className="flex items-baseline">
+            <h1 className="font-display text-2xl sm:text-[1.65rem] font-medium tracking-tight text-[#102347]">
+              MediSaral<sup className="text-[#257CE2] font-sans text-sm font-bold ml-0.5">+</sup>
+            </h1>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
-            {/* Language Mode Pill Switcher (Dribbble Single Person / Family toggle aesthetic) */}
+          {/* Center Flat Navigation Links (Desktop) */}
+          <nav aria-label="Primary Views" className="hidden lg:flex items-center gap-8">
+            {NAV_TABS.map(({ id, label }) => {
+              const active = activeTab === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setActiveTab(id)}
+                  aria-current={active ? 'page' : undefined}
+                  className={`py-1.5 text-sm font-bold border-b-2 transition-colors ${
+                    active
+                      ? 'text-[#102347] border-[#257CE2]'
+                      : 'text-[#4B5B76] border-transparent hover:text-[#102347]'
+                  }`}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* Right Controls: Language Toggle & Outlined Print Button */}
+          <div className="flex items-center gap-3">
             <div
               role="group"
               aria-label="Care plan language"
-              className="inline-flex items-center rounded-full border border-[#E6E4DF] bg-[#F7F6F3] p-1"
+              className="inline-flex items-center rounded-full border border-[#D3E1F0] bg-white p-0.5"
             >
-              <Languages className="w-3.5 h-3.5 text-[#555961] ml-2 mr-1.5" aria-hidden="true" />
+              <Languages className="w-4 h-4 text-[#4B5B76] ml-2.5 mr-1 hidden sm:block" aria-hidden="true" />
               {(
                 [
                   { id: 'en', label: 'EN' },
@@ -152,10 +181,10 @@ export const App: React.FC = () => {
                     type="button"
                     onClick={() => setLangMode(opt.id)}
                     aria-pressed={active}
-                    className={`px-3 py-1 rounded-full text-xs font-bold transition-colors ${
+                    className={`px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-colors ${
                       active
-                        ? 'bg-[#D7E9DF] text-[#14532D] border border-[#9DC3AE]'
-                        : 'text-[#555961] hover:text-[#181A1B] border border-transparent'
+                        ? 'bg-[#102347] text-white'
+                        : 'text-[#4B5B76] hover:text-[#102347]'
                     }`}
                   >
                     {opt.label}
@@ -168,62 +197,19 @@ export const App: React.FC = () => {
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#E6E4DF] bg-white hover:bg-[#F7F6F3] text-xs font-bold text-[#181A1B] transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-[2px] border border-[#102347]/45 bg-transparent hover:bg-white text-xs sm:text-sm font-bold text-[#102347] transition-colors"
               >
-                <Printer className="w-3.5 h-3.5 text-[#0E7490]" aria-hidden="true" />
-                Print A4 Sheet
+                <Printer className="w-4 h-4" aria-hidden="true" />
+                <span className="hidden sm:inline">Print A4</span>
               </button>
             )}
           </div>
         </div>
-      </header>
 
-      {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-5">
-        {/* Asymmetric Bento Top Row: Left Workbench + Right Verified Snapshot & Clear Next Plans */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch no-print">
-          <div className="lg:col-span-7">
-            <InputWorkbench
-              samples={samples}
-              selectedSampleId={selectedSampleId}
-              summaryText={summaryText}
-              useLlm={useLlm}
-              loading={loading}
-              geminiConfigured={geminiConfigured}
-              error={error}
-              onSelectSample={handleSelectSample}
-              onChangeText={(txt) => {
-                setSummaryText(txt);
-                if (selectedSampleId) setSelectedSampleId('');
-              }}
-              onToggleLlm={setUseLlm}
-              onGenerate={handleGenerate}
-              onUploadFile={handleUploadFile}
-            />
-          </div>
-          <div className="lg:col-span-5">
-            <BentoClinicalStats
-              plan={plan}
-              loading={loading}
-              onNavigateTab={(tab) => setActiveTab(tab)}
-            />
-          </div>
-        </div>
-
-        {/* Segmented View Navigation Bento Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-3 no-print">
-          <nav
-            aria-label="Output Views"
-            className="inline-flex flex-wrap gap-1.5 bg-white border border-[#E6E4DF] rounded-2xl p-1.5 shadow-2xs"
-          >
-            {(
-              [
-                { id: 'careplan', label: 'Patient Care Plan', Icon: ClipboardCheck },
-                { id: 'fridge', label: 'A4 Fridge Sheet', Icon: Sheet },
-                { id: 'timetable', label: '7-Day Timetable', Icon: CalendarDays },
-                { id: 'eval', label: 'Judge Eval Dashboard', Icon: BarChart3 },
-              ] as const
-            ).map(({ id, label, Icon }) => {
+        {/* Mobile / Tablet Navigation Bar */}
+        <div className="lg:hidden border-t border-[#DCE7F3] px-5 py-2.5 overflow-x-auto">
+          <nav aria-label="Mobile Views" className="inline-flex items-center gap-2 min-w-max">
+            {NAV_TABS.map(({ id, label, Icon }) => {
               const active = activeTab === id;
               return (
                 <button
@@ -231,57 +217,145 @@ export const App: React.FC = () => {
                   type="button"
                   onClick={() => setActiveTab(id)}
                   aria-current={active ? 'page' : undefined}
-                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors ${
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors ${
                     active
-                      ? 'bg-[#0E7490] text-white shadow-2xs'
-                      : 'bg-transparent text-[#374151] hover:text-[#181A1B] hover:bg-[#F7F6F3]'
+                      ? 'bg-[#102347] text-white'
+                      : 'bg-white text-[#4B5B76] border border-[#DCE7F3]'
                   }`}
                 >
-                  <Icon className="w-4 h-4" aria-hidden="true" />
+                  <Icon className="w-3.5 h-3.5" aria-hidden="true" />
                   {label}
                 </button>
               );
             })}
           </nav>
         </div>
+      </header>
 
-        {/* Active Panel */}
+      {/* Main Content (Widened Canvas + Generous Fold Spacing) */}
+      <main className="flex-1 w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-8 sm:py-10 space-y-10 sm:space-y-12">
         {activeTab === 'eval' ? (
           <JudgeEvalDashboard />
-        ) : plan ? (
-          <div className="space-y-5">
-            <AuditBanner
-              faithfulness={plan.faithfulness}
-              readability={plan.readability}
-              modeUsed={plan.mode_used}
+        ) : (
+          <>
+            <HealixHero
+              samples={samples}
+              selectedSampleId={selectedSampleId}
+              summaryText={summaryText}
+              loading={loading}
+              error={error}
+              plan={plan}
+              onSelectSample={handleSelectSample}
+              onChangeText={(txt) => {
+                setSummaryText(txt);
+                if (selectedSampleId) setSelectedSampleId('');
+              }}
+              onGenerate={handleGenerate}
+              onUploadFile={handleUploadFile}
+              onNavigateTab={(tab) => setActiveTab(tab)}
+              onJumpToSection={jumpToSection}
             />
 
-            <AudioPlayerBar
-              scriptEn={plan.audio_script_en}
-              scriptHi={plan.audio_script_hi}
-            />
+            {plan ? (
+              <div className="space-y-10 sm:space-y-12">
+                {!plan.faithfulness.passed && (
+                  <AuditBanner
+                    faithfulness={plan.faithfulness}
+                    readability={plan.readability}
+                    modeUsed={plan.mode_used}
+                  />
+                )}
 
-            {activeTab === 'careplan' && <CarePlanView plan={plan} langMode={langMode} />}
-            {activeTab === 'fridge' && <FridgeSheet plan={plan} langMode={langMode} />}
-            {activeTab === 'timetable' && (
-              <TimetableView timetable={plan.timetable} langMode={langMode} />
-            )}
+                {activeTab === 'careplan' && (
+                  <CarePlanView
+                    plan={plan}
+                    langMode={langMode}
+                    onOpenTimetable={() => setActiveTab('timetable')}
+                    onOpenFridgeSheet={() => setActiveTab('fridge')}
+                  />
+                )}
+                {activeTab === 'timetable' && (
+                  <TimetableView timetable={plan.timetable} langMode={langMode} />
+                )}
+                {activeTab === 'fridge' && <FridgeSheet plan={plan} langMode={langMode} />}
 
-            {/* Ensure A4 Fridge Sheet prints cleanly even when another tab is active */}
-            {activeTab !== 'fridge' && (
-              <div className="hidden print:block">
-                <FridgeSheet plan={plan} langMode={langMode} hideToolbar />
+                {/* Ensure A4 Fridge Sheet prints cleanly even when another tab is active */}
+                {activeTab !== 'fridge' && (
+                  <div className="hidden print:block">
+                    <FridgeSheet plan={plan} langMode={langMode} hideToolbar />
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="healix-card p-12 text-center text-base text-[#4B5B76] no-print">
+                {loading
+                  ? 'Reading discharge summary and preparing your patient care plan...'
+                  : 'Select a clinical case or upload a discharge summary above to create a verified care plan.'}
               </div>
             )}
-          </div>
-        ) : (
-          <div className="bento-card p-10 text-center text-[#555961] no-print">
-            {loading
-              ? 'Analyzing discharge summary and verifying clinical faithfulness...'
-              : 'Select a sample case or paste a discharge summary above to generate a verified care plan.'}
-          </div>
+          </>
         )}
       </main>
+
+      {/* Project Footer */}
+      <footer className="bg-white border-t border-[#DCE7F3] mt-10 no-print">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-8 sm:py-10">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+            {/* Brand & Mission */}
+            <div className="md:col-span-5 space-y-2.5">
+              <div className="flex items-center gap-2.5">
+                <span className="w-8 h-8 rounded-full bg-[#EAF2FD] text-[#257CE2] inline-flex items-center justify-center">
+                  <HeartPulse className="w-4 h-4" aria-hidden="true" />
+                </span>
+                <span className="font-display text-2xl font-medium text-[#102347]">
+                  MediSaral<sup className="text-[#257CE2] font-sans text-xs font-bold ml-0.5">+</sup>
+                </span>
+              </div>
+              <p className="text-sm text-[#4B5B76] max-w-md leading-relaxed">
+                Turning complex hospital discharge summaries into simple, verified care plans in English and Hindi for patients and caregivers.
+              </p>
+            </div>
+
+            {/* Quick Navigation */}
+            <div className="md:col-span-3 space-y-2.5">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#102347]">
+                Quick Links
+              </div>
+              <ul className="space-y-1.5 text-sm">
+                {NAV_TABS.map(({ id, label }) => (
+                  <li key={id}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveTab(id);
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }}
+                      className="text-[#4B5B76] hover:text-[#257CE2] font-semibold transition-colors"
+                    >
+                      {label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Clinical Safety Note */}
+            <div className="md:col-span-4 space-y-2.5">
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#102347]">
+                <ShieldCheck className="w-4 h-4 text-[#059669]" aria-hidden="true" />
+                Patient Safety &amp; Accuracy
+              </div>
+              <p className="text-sm text-[#4B5B76] leading-relaxed">
+                Every medicine, dose, and follow-up date is anchored directly to your hospital discharge summary. Always contact your doctor or visit emergency care if warning signs appear.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-8 pt-5 border-t border-[#DCE7F3] flex flex-wrap items-center justify-between gap-3 text-xs text-[#4B5B76]">
+            <span>MediSaral+ &bull; Patient Care Plans in English &amp; Hindi</span>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 };
