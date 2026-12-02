@@ -1,0 +1,37 @@
+[
+  {
+    "id": "diabetes-01",
+    "condition": "Diabetes",
+    "title": "Uncontrolled Type 2 Diabetes Mellitus (T2DM)",
+    "patient_label": "Ramesh Verma, 56M",
+    "summary_text": "DISCHARGE SUMMARY\nPatient: Ramesh Verma (56Y/M) | Ward: Medicine-2 | Discharge Date: 02/12/2026\nDiagnosis: Uncontrolled T2DM with mild dehydration and HTN.\nCourse in Hospital: Stabilized with IV fluids and insulin; shifted to oral agents and basal insulin prior to discharge. BP 128/80 mmHg, FBS 118 mg/dL at discharge.\n\nDISCHARGE MEDICATIONS:\n1. Tab. Metformin (Glycomet) 500 mg PO BD PC x 30 days\n2. Tab. Glimepiride (Amaryl) 2 mg PO OD BBF x 30 days\n3. Inj. Insulin Glargine (Lantus) 12 IU SC HS x 30 days\n4. Tab. Pantoprazole (Pan-40) 40 mg PO OD AC x 14 days\n\nDIET & ACTIVITY:\n- Diabetic low-sugar, high-fiber diet; avoid sweets, fruit juices, and white rice excess.\n- Walk 20 minutes daily after dinner; never skip meals after taking Glimepiride or Insulin.\n- Check FBS and PPBS twice weekly at home and maintain log.\n\nWARNING SIGNS (RETURN TO EMERGENCY IMMEDIATELY IF):\n- Blood sugar below 70 mg/dL with sweating, shaking, dizziness, or confusion.\n- Blood sugar persistently above 300 mg/dL with vomiting, fast breathing, or extreme thirst.\n- Unconsciousness or inability to keep fluids down.\n\nFOLLOW-UP:\n- Medicine OPD (Dr. A. Sharma) on 09/12/2026 at 10:00 AM with FBS, PPBS, and HbA1c reports."
+  },
+  {
+    "id": "postop-02",
+    "condition": "Post-Op Recovery",
+    "title": "Post Laparoscopic Cholecystectomy",
+    "patient_label": "Sunita Devi, 42F",
+    "summary_text": "DISCHARGE SUMMARY\nPatient: Sunita Devi (42Y/F) | Ward: Surgery-1 | Discharge Date: 02/12/2026\nDiagnosis: Symptomatic cholelithiasis; s/p Laparoscopic Cholecystectomy on 30/11/2026.\nCourse in Hospital: Surgery uneventful. Tolerating soft oral diet. Port-site wounds clean and dry.\n\nDISCHARGE MEDICATIONS:\n1. Tab. Cefuroxime (Ceftum) 500 mg PO BD PC x 5 days\n2. Tab. Paracetamol (Dolo) 650 mg PO TDS PC x 5 days\n3. Tab. Pantoprazole (Pan-40) 40 mg PO OD BBF x 7 days\n4. Tab. Paracetamol (Dolo) 500 mg PO SOS (for mild pain if needed)\n\nDIET & ACTIVITY:\n- Eat soft, low-fat, non-spicy home meals for 2 weeks; drink 8 glasses of water daily.\n- Keep surgical dressing clean and dry; do not scrub wound while bathing for 5 days.\n- Walk gently indoors; avoid lifting weights over 3 kg or strenuous exercise for 4 weeks.\n\nWARNING SIGNS (RETURN TO HOSPITAL IMMEDIATELY IF):\n- Fever above 100.4 F (38 C) or chills.\n- Increasing belly pain, repeated vomiting, or yellowing of eyes.\n- Redness, swelling, pus, or bleeding from surgical stitches.\n\nFOLLOW-UP:\n- Surgery OPD for stitch check and dressing removal on 08/12/2026 at 11:00 AM."
+  },
+  {
+    "id": "cardiac-03",
+    "condition": "Cardiac",
+    "title": "Acute Coronary Syndrome (NSTEMI) — Medical Management",
+    "patient_label": "Mahesh Kulkarni, 63M",
+    "summary_text": "DISCHARGE SUMMARY\nPatient: Mahesh Kulkarni (63Y/M) | Ward: ICCU / Cardiology | Discharge Date: 02/12/2026\nDiagnosis: ACS (NSTEMI), CAD, HTN.\nCourse in Hospital: Managed conservatively with dual antiplatelet therapy, statin, and beta-blocker. Pain-free at discharge; BP 122/76 mmHg, PR 68/min.\n\nDISCHARGE MEDICATIONS:\n1. Tab. Aspirin (Ecosprin) 75 mg PO OD PC x 30 days\n2. Tab. Clopidogrel (Clopilet) 75 mg PO OD PC x 30 days\n3. Tab. Atorvastatin (Atorva) 40 mg PO HS x 30 days\n4. Tab. Metoprolol (Metolar) 25 mg PO BD PC x 30 days\n5. Tab. Pantoprazole (Pan-40) 40 mg PO OD BBF x 30 days\n\nDIET & ACTIVITY:\n- Low-salt (less than 1 teaspoon daily), low-oil heart-healthy diet; strictly no smoking or tobacco.\n- Rest for 1 week, then short slow walks on flat ground; avoid climbing stairs rapidly or heavy lifting.\n- Do not stop Aspirin or Clopidogrel on your own without asking the cardiologist.\n\nWARNING SIGNS (RETURN TO EMERGENCY IMMEDIATELY IF):\n- Chest pain, heaviness, tightness, or pain spreading to arm, jaw, or back.\n- Sudden SOB, cold sweats, fainting, or very slow pulse.\n- Black stools, blood in vomit, or unusual bleeding.\n\nFOLLOW-UP:\n- Cardiology OPD (Dr. R. Nair) on 12/12/2026 at 09:30 AM with ECG and lipid profile."
+  },
+  {
+    "id": "respiratory-04",
+    "condition": "Respiratory",
+    "title": "Acute Exacerbation of COPD",
+    "patient_label": "Harbhajan Singh, 68M",
+    "summary_text": "DISCHARGE SUMMARY\nPatient: Harbhajan Singh (68Y/M) | Ward: Pulmonology | Discharge Date: 02/12/2026\nDiagnosis: Acute exacerbation of COPD.\nCourse in Hospital: Treated with nebulized bronchodilators, systemic steroids, and oral antibiotics. SpO2 95% on room air at discharge.\n\nDISCHARGE MEDICATIONS:\n1. Inh. Budesonide (Budecort) 200 mcg 2 puffs BD (rinse mouth with water after every use) x 30 days\n2. Inh. Salbutamol (Asthalin) 100 mcg 2 puffs SOS (for sudden breathlessness or wheezing)\n3. Tab. Prednisolone (Omnacortil) 40 mg PO OD PC x 3 days then 20 mg PO OD PC x 3 days\n4. Tab. Azithromycin (Azithral) 500 mg PO OD PC x 5 days\n\nDIET & ACTIVITY:\n- Drink warm fluids and eat small frequent protein-rich meals.\n- Strictly avoid smoke, dust, incense fumes, and cold air exposure.\n- Practice pursed-lip breathing exercises twice daily; pace yourself during daily chores.\n\nWARNING SIGNS (RETURN TO HOSPITAL IMMEDIATELY IF):\n- Severe SOB at rest or inability to speak full sentences.\n- Bluish lips or fingernails, high fever, or confusion/drowsiness.\n- Rescue inhaler (Asthalin) does not relieve breathlessness within 15 minutes.\n\nFOLLOW-UP:\n- Chest & Pulmonology OPD on 09/12/2026 at 10:30 AM (bring all inhalers to check technique)."
+  },
+  {
+    "id": "maternity-05",
+    "condition": "Maternity",
+    "title": "Post-LSCS (Cesarean Delivery) Maternal Care",
+    "patient_label": "Pooja Patil, 27F",
+    "summary_text": "DISCHARGE SUMMARY\nPatient: Pooja Patil (27Y/F) | Ward: OB-GYN Postnatal | Discharge Date: 02/12/2026\nDiagnosis: Primigravida, s/p Emergency LSCS on 29/11/2026. Healthy live baby.\nCourse in Hospital: Post-operative recovery smooth. Lochia normal, uterus contracted, breastfeeding established.\n\nDISCHARGE MEDICATIONS:\n1. Tab. Amoxicillin-Clavulanate (Augmentin) 625 mg PO BD PC x 5 days\n2. Tab. Paracetamol (Dolo) 650 mg PO TDS PC x 5 days\n3. Tab. Ferrous Ascorbate + Folic Acid (Orofer-XT) 100 mg PO OD PC x 30 days (do not take with tea or milk)\n4. Tab. Calcium + Vitamin D3 (Shelcal) 500 mg PO OD PC x 30 days\n\nDIET & ACTIVITY:\n- Nutritious iron-rich and protein-rich home food (dal, green leafy vegetables, milk, eggs/sprouts) and 3 liters of water daily for breastfeeding.\n- Keep C-section wound dry and clean; support abdomen with a pillow when coughing or getting up.\n- Short walks around the room; avoid heavy lifting or climbing stairs repeatedly for 6 weeks.\n\nWARNING SIGNS (RETURN TO HOSPITAL IMMEDIATELY IF):\n- High fever above 100.4 F or foul-smelling vaginal discharge.\n- Heavy vaginal bleeding soaking more than 1 pad per hour or passing large clots.\n- Severe abdominal pain, wound redness/pus, severe headache, blurred vision, or painful swollen leg.\n\nFOLLOW-UP:\n- OB-GYN Postnatal OPD on 07/12/2026 at 10:00 AM for wound check and baby weight review."
+  }
+]

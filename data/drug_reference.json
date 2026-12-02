@@ -1,0 +1,135 @@
+[
+  {
+    "generic": "Metformin",
+    "brands": ["Glycomet", "Gluconorm", "Obimet"],
+    "form": "Tablet",
+    "purpose_en": "for blood sugar control",
+    "purpose_hi": "ब्लड शुगर नियंत्रित रखने के लिए"
+  },
+  {
+    "generic": "Glimepiride",
+    "brands": ["Amaryl", "Glimer", "Zoryl"],
+    "form": "Tablet",
+    "purpose_en": "for blood sugar control",
+    "purpose_hi": "ब्लड शुगर नियंत्रित रखने के लिए"
+  },
+  {
+    "generic": "Insulin Glargine",
+    "brands": ["Lantus", "Basalog", "Glaritus"],
+    "form": "Injection",
+    "purpose_en": "long-acting blood sugar injection",
+    "purpose_hi": "लंबे समय तक शुगर कम रखने का इंजेक्शन"
+  },
+  {
+    "generic": "Pantoprazole",
+    "brands": ["Pan", "Pan-40", "Pantocid"],
+    "form": "Tablet",
+    "purpose_en": "to protect the stomach from acidity",
+    "purpose_hi": "पेट की गैस और जलन से बचाव के लिए"
+  },
+  {
+    "generic": "Amoxicillin-Clavulanate",
+    "brands": ["Augmentin", "Moxikind-CV", "Clavam"],
+    "form": "Tablet",
+    "purpose_en": "antibiotic to clear infection",
+    "purpose_hi": "संक्रमण (इन्फेक्शन) खत्म करने की एंटीबायोटिक"
+  },
+  {
+    "generic": "Cefuroxime",
+    "brands": ["Ceftum", "Zocef"],
+    "form": "Tablet",
+    "purpose_en": "antibiotic to prevent wound infection",
+    "purpose_hi": "घाव में इन्फेक्शन रोकने की एंटीबायोटिक"
+  },
+  {
+    "generic": "Paracetamol",
+    "brands": ["Dolo", "Crocin", "Calpol"],
+    "form": "Tablet",
+    "purpose_en": "for fever or pain relief",
+    "purpose_hi": "बुखार या दर्द कम करने के लिए"
+  },
+  {
+    "generic": "Aspirin",
+    "brands": ["Ecosprin", "Disprin"],
+    "form": "Tablet",
+    "purpose_en": "to keep blood thin and protect the heart",
+    "purpose_hi": "खून पतला रखने और दिल की सुरक्षा के लिए"
+  },
+  {
+    "generic": "Clopidogrel",
+    "brands": ["Clopilet", "Plavix", "Deplatt"],
+    "form": "Tablet",
+    "purpose_en": "to prevent blood clots in heart vessels",
+    "purpose_hi": "दिल की नसों में खून का थक्का जमने से रोकने के लिए"
+  },
+  {
+    "generic": "Atorvastatin",
+    "brands": ["Atorva", "Tonact", "Lipitor"],
+    "form": "Tablet",
+    "purpose_en": "to lower cholesterol and protect heart arteries",
+    "purpose_hi": "कोलेस्ट्रॉल कम करने और दिल की नसों की सुरक्षा के लिए"
+  },
+  {
+    "generic": "Metoprolol",
+    "brands": ["Metolar", "Betaloc", "Seloken"],
+    "form": "Tablet",
+    "purpose_en": "to steady heart rate and lower blood pressure",
+    "purpose_hi": "दिल की धड़कन और ब्लड प्रेशर संतुलित रखने के लिए"
+  },
+  {
+    "generic": "Ramipril",
+    "brands": ["Cardace", "Ramistar"],
+    "form": "Tablet",
+    "purpose_en": "for blood pressure and heart protection",
+    "purpose_hi": "ब्लड प्रेशर और दिल की सुरक्षा के लिए"
+  },
+  {
+    "generic": "Salbutamol",
+    "brands": ["Asthalin", "Ventolin"],
+    "form": "Inhaler",
+    "purpose_en": "quick-relief inhaler to open airways",
+    "purpose_hi": "सांस की नली खोलने वाला तुरंत राहत इन्हेलर"
+  },
+  {
+    "generic": "Budesonide",
+    "brands": ["Budecort", "Pulmicort"],
+    "form": "Inhaler",
+    "purpose_en": "daily controller inhaler to reduce airway swelling",
+    "purpose_hi": "सांस की नली की सूजन कम करने वाला नियमित इन्हेलर"
+  },
+  {
+    "generic": "Prednisolone",
+    "brands": ["Omnacortil", "Wysolone"],
+    "form": "Tablet",
+    "purpose_en": "to reduce severe airway swelling",
+    "purpose_hi": "सांस की सूजन कम करने के लिए"
+  },
+  {
+    "generic": "Azithromycin",
+    "brands": ["Azithral", "Azee"],
+    "form": "Tablet",
+    "purpose_en": "antibiotic for chest infection",
+    "purpose_hi": "छाती के इन्फेक्शन के लिए एंटीबायोटिक"
+  },
+  {
+    "generic": "Ferrous Ascorbate + Folic Acid",
+    "brands": ["Orofer-XT", "Autrin", "Dexorange"],
+    "form": "Tablet",
+    "purpose_en": "iron and folic acid to build blood strength",
+    "purpose_hi": "खून की कमी दूर करने के लिए आयरन और फोलिक एसिड"
+  },
+  {
+    "generic": "Calcium + Vitamin D3",
+    "brands": ["Shelcal", "Gemcal", "Calcimax"],
+    "form": "Tablet",
+    "purpose_en": "for bone strength and recovery",
+    "purpose_hi": "हड्डियों की मजबूती और रिकवरी के लिए"
+  },
+  {
+    "generic": "Tranexamic Acid",
+    "brands": ["Pause", "Trapic"],
+    "form": "Tablet",
+    "purpose_en": "to control heavy bleeding",
+    "purpose_hi": "अधिक रक्तस्राव रोकने के लिए"
+  }
+]

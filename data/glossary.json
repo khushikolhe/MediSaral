@@ -1,0 +1,161 @@
+{
+  "frequencies": {
+    "OD": {
+      "times_per_day": 1,
+      "slots": ["Morning"],
+      "en": "once a day",
+      "hi": "दिन में एक बार"
+    },
+    "QD": {
+      "times_per_day": 1,
+      "slots": ["Morning"],
+      "en": "once a day",
+      "hi": "दिन में एक बार"
+    },
+    "BD": {
+      "times_per_day": 2,
+      "slots": ["Morning", "Night"],
+      "en": "twice a day (morning and night)",
+      "hi": "दिन में दो बार (सुबह और रात)"
+    },
+    "BID": {
+      "times_per_day": 2,
+      "slots": ["Morning", "Night"],
+      "en": "twice a day (morning and night)",
+      "hi": "दिन में दो बार (सुबह और रात)"
+    },
+    "TDS": {
+      "times_per_day": 3,
+      "slots": ["Morning", "Afternoon", "Night"],
+      "en": "three times a day (morning, afternoon, and night)",
+      "hi": "दिन में तीन बार (सुबह, दोपहर और रात)"
+    },
+    "TID": {
+      "times_per_day": 3,
+      "slots": ["Morning", "Afternoon", "Night"],
+      "en": "three times a day (morning, afternoon, and night)",
+      "hi": "दिन में तीन बार (सुबह, दोपहर और रात)"
+    },
+    "QID": {
+      "times_per_day": 4,
+      "slots": ["Morning", "Afternoon", "Evening", "Night"],
+      "en": "four times a day",
+      "hi": "दिन में चार बार"
+    },
+    "HS": {
+      "times_per_day": 1,
+      "slots": ["Night"],
+      "en": "once at bedtime",
+      "hi": "रोज़ रात को सोने से पहले"
+    },
+    "SOS": {
+      "times_per_day": 0,
+      "slots": ["As Needed"],
+      "en": "only when needed",
+      "hi": "केवल ज़रूरत पड़ने पर"
+    },
+    "PRN": {
+      "times_per_day": 0,
+      "slots": ["As Needed"],
+      "en": "only when needed",
+      "hi": "केवल ज़रूरत पड़ने पर"
+    },
+    "STAT": {
+      "times_per_day": 1,
+      "slots": ["Morning"],
+      "en": "immediately (single dose)",
+      "hi": "तुरंत (एक बार)"
+    },
+    "Q6H": {
+      "times_per_day": 4,
+      "slots": ["Morning", "Afternoon", "Evening", "Night"],
+      "en": "every 6 hours",
+      "hi": "हर 6 घंटे में"
+    },
+    "Q8H": {
+      "times_per_day": 3,
+      "slots": ["Morning", "Afternoon", "Night"],
+      "en": "every 8 hours",
+      "hi": "हर 8 घंटे में"
+    },
+    "Q12H": {
+      "times_per_day": 2,
+      "slots": ["Morning", "Night"],
+      "en": "every 12 hours",
+      "hi": "हर 12 घंटे में"
+    }
+  },
+  "meal_timings": {
+    "AC": {
+      "en": "before food",
+      "hi": "खाने से पहले"
+    },
+    "PC": {
+      "en": "after food",
+      "hi": "खाने के बाद"
+    },
+    "BBF": {
+      "en": "before breakfast",
+      "hi": "नाश्ते से पहले"
+    },
+    "ABF": {
+      "en": "after breakfast",
+      "hi": "नाश्ते के बाद"
+    },
+    "BDN": {
+      "en": "before dinner",
+      "hi": "रात के खाने से पहले"
+    },
+    "ADN": {
+      "en": "after dinner",
+      "hi": "रात के खाने के बाद"
+    },
+    "EMPTY STOMACH": {
+      "en": "on an empty stomach",
+      "hi": "खाली पेट"
+    }
+  },
+  "dose_forms": {
+    "TAB": { "en": "tablet", "hi": "गोली" },
+    "TAB.": { "en": "tablet", "hi": "गोली" },
+    "CAP": { "en": "capsule", "hi": "कैप्सूल" },
+    "CAP.": { "en": "capsule", "hi": "कैप्सूल" },
+    "SYP": { "en": "syrup", "hi": "सिरप" },
+    "SYP.": { "en": "syrup", "hi": "सिरप" },
+    "INJ": { "en": "injection", "hi": "इंजेक्शन" },
+    "INJ.": { "en": "injection", "hi": "इंजेक्शन" },
+    "INH": { "en": "inhaler puff", "hi": "इन्हेलर पफ" },
+    "PUFF": { "en": "inhaler puff", "hi": "इन्हेलर पफ" },
+    "DROPS": { "en": "drops", "hi": "बूंदें" },
+    "OINT": { "en": "ointment", "hi": "मरहम" },
+    "GEL": { "en": "gel", "hi": "जेल" },
+    "MDI": { "en": "inhaler", "hi": "इन्हेलर" },
+    "ROTACAP": { "en": "inhaler capsule", "hi": "इन्हेलर कैप्सूल" }
+  },
+  "clinical_terms": {
+    "T2DM": { "en": "type 2 diabetes (high blood sugar)", "hi": "टाइप 2 डायबिटीज़ (शुगर की बीमारी)" },
+    "DM": { "en": "diabetes (high blood sugar)", "hi": "डायबिटीज़ (शुगर)" },
+    "HTN": { "en": "high blood pressure", "hi": "हाई ब्लड प्रेशर (उच्च रक्तचाप)" },
+    "ACS": { "en": "heart attack or blocked heart blood flow", "hi": "दिल का दौरा या नसों में रुकावट" },
+    "NSTEMI": { "en": "mild heart attack", "hi": "हल्का दिल का दौरा" },
+    "CAD": { "en": "narrowed heart arteries", "hi": "दिल की नसों का संकरा होना" },
+    "COPD": { "en": "long-term lung breathing trouble", "hi": "फेफड़ों की पुरानी सांस की बीमारी" },
+    "LSCS": { "en": "cesarean delivery (C-section)", "hi": "सिज़ेरियन डिलीवरी (ऑपरेशन से प्रसव)" },
+    "SOB": { "en": "shortness of breath", "hi": "सांस फूलना" },
+    "DOE": { "en": "breathlessness on effort", "hi": "चलने-फिरने पर सांस फूलना" },
+    "NPO": { "en": "nothing by mouth", "hi": "कुछ भी खाना-पीना नहीं" },
+    "NBM": { "en": "nothing by mouth", "hi": "कुछ भी खाना-पीना नहीं" },
+    "FBS": { "en": "fasting blood sugar", "hi": "खाली पेट शुगर जांच" },
+    "PPBS": { "en": "blood sugar 2 hours after meal", "hi": "खाने के बाद की शुगर जांच" },
+    "CBC": { "en": "complete blood count test", "hi": "खून की पूरी जांच (CBC)" },
+    "ECG": { "en": "heart rhythm test (ECG)", "hi": "दिल की धड़कन की जांच (ECG)" },
+    "OPD": { "en": "outpatient clinic", "hi": "ओपीडी क्लिनिक" },
+    "F/U": { "en": "follow-up visit", "hi": "दोबारा डॉक्टर को दिखाना" },
+    "BP": { "en": "blood pressure", "hi": "ब्लड प्रेशर" },
+    "SPO2": { "en": "oxygen level", "hi": "ऑक्सीजन का स्तर" },
+    "LFT": { "en": "liver blood test", "hi": "लिवर की जांच" },
+    "KFT": { "en": "kidney blood test", "hi": "किडनी की जांच" },
+    "HbA1c": { "en": "3-month average sugar test", "hi": "3 महीने की औसत शुगर जांच" },
+    "PR": { "en": "pulse rate", "hi": "नब्ज़ / धड़कन" }
+  }
+}
