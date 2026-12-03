@@ -1,5 +1,5 @@
 import React from 'react';
-import { CalendarDays, AlertCircle, Sun, Coffee, Sunset, Moon } from 'lucide-react';
+import { AlertCircle, Coffee, Moon, Sun, Sunset } from 'lucide-react';
 import type { LanguageMode, SevenDaySchedule } from '../types';
 
 interface TimetableViewProps {
@@ -8,10 +8,10 @@ interface TimetableViewProps {
 }
 
 const SLOTS = [
-  { key: 'Morning', hi: 'सुबह', Icon: Sun, iconBg: 'bg-[#FFF5E8] text-[#B45309]' },
-  { key: 'Afternoon', hi: 'दोपहर', Icon: Coffee, iconBg: 'bg-[#EAF2FD] text-[#257CE2]' },
-  { key: 'Evening', hi: 'शाम', Icon: Sunset, iconBg: 'bg-[#FFF5E8] text-[#B45309]' },
-  { key: 'Night', hi: 'रात', Icon: Moon, iconBg: 'bg-[#EEF2FF] text-[#3730A3]' },
+  { key: 'Morning', hi: 'सुबह', Icon: Sun, color: 'text-[#B45309]' },
+  { key: 'Afternoon', hi: 'दोपहर', Icon: Coffee, color: 'text-[#0891B2]' },
+  { key: 'Evening', hi: 'शाम', Icon: Sunset, color: 'text-[#C2410C]' },
+  { key: 'Night', hi: 'रात', Icon: Moon, color: 'text-[#3730A3]' },
 ] as const;
 
 export const TimetableView: React.FC<TimetableViewProps> = ({ timetable, langMode }) => {
@@ -19,53 +19,46 @@ export const TimetableView: React.FC<TimetableViewProps> = ({ timetable, langMod
   const showHi = langMode === 'hi' || langMode === 'bilingual';
 
   return (
-    <div className="space-y-5">
-      <div className="healix-card p-5 sm:p-6">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-[#EAF2FD] text-[#257CE2] flex items-center justify-center shrink-0">
-            <CalendarDays className="w-5 h-5" aria-hidden="true" />
-          </div>
-          <div>
-            <h3 className="font-display text-xl text-[#102347]">
-              7-Day Medicine Schedule
-            </h3>
-            <p className="text-xs text-[#4B5B76] mt-0.5">
-              Shows exact doses across Days 1–7 so tapering medicines and short antibiotic courses stop on the right day.
-            </p>
-          </div>
+    <div className="space-y-6">
+      <section className="clinical-surface p-6 sm:p-8 space-y-5">
+        <div className="space-y-1">
+          <h2 className="text-[1.75rem] sm:text-[2rem] font-bold tracking-[-0.02em] leading-tight text-[#102347]">
+            {showHi && !showEn ? '7 दिनों की दवाई समय-सारणी' : 'Seven-day medicine schedule'}
+          </h2>
+          <p className="text-base text-[#4A5B75]">
+            Exact daily doses across Days 1 to 7 so tapering steps and short courses stop on the right day.
+          </p>
         </div>
 
-        <div className="mt-4 overflow-x-auto rounded-md border border-[#DCE7F3] print-break-inside-avoid">
-          <table className="w-full min-w-[760px] border-collapse text-xs">
+        <div className="overflow-x-auto rounded-lg border border-[#DCE7F3] print-break-inside-avoid">
+          <table className="w-full min-w-[780px] border-collapse text-[13px] tabular-nums">
             <thead>
-              <tr className="bg-[#F2F7FD] border-b border-[#DCE7F3] text-[#102347]">
-                <th className="p-3 text-left font-bold border-r border-[#DCE7F3] w-32">
-                  Slot / समय
+              <tr className="bg-[#F2F8FD] border-b border-[#DCE7F3] text-[#102347]">
+                <th className="p-3.5 text-left font-bold border-r border-[#DCE7F3] w-36">
+                  Time of day
                 </th>
                 {timetable.days.map((day) => (
                   <th
                     key={day.day_number}
-                    className="p-3 text-left font-bold border-r border-[#DCE7F3] last:border-r-0"
+                    className="p-3.5 text-left font-bold border-r border-[#DCE7F3] last:border-r-0"
                   >
                     {showEn && <div>{day.label_en}</div>}
-                    {showHi && <div className="font-hi text-[#257CE2]">{day.label_hi}</div>}
+                    {showHi && <div className="font-hi text-[#0891B2]">{day.label_hi}</div>}
                   </th>
                 ))}
               </tr>
             </thead>
             <tbody className="bg-white">
-              {SLOTS.map(({ key, hi, Icon, iconBg }) => (
+              {SLOTS.map(({ key, hi, Icon, color }) => (
                 <tr key={key} className="border-b border-[#DCE7F3] last:border-b-0 align-top">
-                  <td className="p-3 font-bold bg-[#F8FBFF] border-r border-[#DCE7F3] text-[#102347]">
+                  <td className="p-3.5 font-bold bg-[#F8FBFF] border-r border-[#DCE7F3] text-[#102347]">
                     <div className="flex items-center gap-2">
-                      <span
-                        className={`w-7 h-7 rounded-full inline-flex items-center justify-center shrink-0 ${iconBg}`}
-                      >
-                        <Icon className="w-3.5 h-3.5" aria-hidden="true" />
-                      </span>
+                      <Icon className={`w-4 h-4 shrink-0 ${color}`} aria-hidden="true" />
                       <div>
                         {showEn && <div>{key}</div>}
-                        {showHi && <div className="font-hi text-[#4B5B76] font-semibold">{hi}</div>}
+                        {showHi && (
+                          <div className="font-hi text-[#4A5B75] font-normal">{hi}</div>
+                        )}
                       </div>
                     </div>
                   </td>
@@ -74,25 +67,23 @@ export const TimetableView: React.FC<TimetableViewProps> = ({ timetable, langMod
                     return (
                       <td
                         key={`${key}-${day.day_number}`}
-                        className="p-2 border-r border-[#DCE7F3] last:border-r-0"
+                        className="p-2.5 border-r border-[#DCE7F3] last:border-r-0"
                       >
                         {entries.length === 0 ? (
-                          <span className="text-[#94A3B8]">&mdash;</span>
+                          <span className="text-[#94A3B8]">None</span>
                         ) : (
-                          <div className="space-y-1.5">
+                          <div className="divide-y divide-[#EBF2F9]">
                             {entries.map((e) => (
                               <div
                                 key={`${day.day_number}-${key}-${e.med_id}`}
-                                className="rounded-md bg-[#F6FAFE] border border-[#DCE7F3] p-2"
+                                className="py-1.5 first:pt-0 last:pb-0"
                               >
-                                <div className="font-bold text-[#102347] leading-tight">
+                                <div className="font-bold text-[#102347] leading-snug">
                                   {e.name}
                                 </div>
-                                <div className="text-[11px] font-bold text-[#257CE2] mt-0.5">
-                                  {e.dose_display}
-                                </div>
+                                <div className="font-bold text-[#0891B2]">{e.dose_display}</div>
                                 {(e.meal_en || e.meal_hi) && (
-                                  <div className="text-[10px] text-[#4B5B76] mt-0.5">
+                                  <div className="text-[#4A5B75] mt-0.5">
                                     {showHi && !showEn ? e.meal_hi : e.meal_en}
                                   </div>
                                 )}
@@ -108,33 +99,34 @@ export const TimetableView: React.FC<TimetableViewProps> = ({ timetable, langMod
             </tbody>
           </table>
         </div>
-      </div>
+      </section>
 
       {timetable.sos_medications.length > 0 && (
-        <div className="healix-card p-5 border-amber-300 bg-[#FFFDF6]">
-          <h4 className="text-sm font-bold text-[#102347] flex items-center gap-2 mb-3">
-            <span className="w-8 h-8 rounded-full bg-[#FFF5E8] text-[#B45309] inline-flex items-center justify-center">
-              <AlertCircle className="w-4 h-4" aria-hidden="true" />
-            </span>
-            {showHi && !showEn
-              ? 'केवल ज़रूरत पड़ने पर (SOS दवाइयां)'
-              : 'As-Needed Medicines (SOS — Take Only When Needed)'}
-          </h4>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <section className="clinical-surface p-6 border-l-4 border-l-[#D97706] bg-[#FFFDF7] space-y-4">
+          <div className="flex items-center gap-2.5">
+            <AlertCircle className="w-5 h-5 text-[#B45309] shrink-0" aria-hidden="true" />
+            <h3 className="text-base font-bold text-[#102347]">
+              {showHi && !showEn
+                ? 'केवल ज़रूरत पड़ने पर (SOS दवाइयां)'
+                : 'As-needed medicines (take only when needed)'}
+            </h3>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {timetable.sos_medications.map((sos) => (
               <div
                 key={sos.med_id}
-                className="bg-white border border-amber-200 rounded-md p-3.5 text-xs space-y-1"
+                className="border-t border-[#FDE68A] pt-3 text-sm space-y-1"
               >
                 <div className="font-bold text-[#102347]">
-                  {sos.name} &mdash; <span className="text-[#257CE2]">{sos.dose_display}</span>
+                  {sos.name}{' '}
+                  <span className="text-[#0891B2] tabular-nums ml-1">{sos.dose_display}</span>
                 </div>
-                {showEn && sos.note_en && <p className="text-[#4B5B76]">{sos.note_en}</p>}
-                {showHi && sos.note_hi && <p className="text-[#4B5B76] font-hi">{sos.note_hi}</p>}
+                {showEn && sos.note_en && <p className="text-[#4A5B75]">{sos.note_en}</p>}
+                {showHi && sos.note_hi && <p className="text-[#4A5B75] font-hi">{sos.note_hi}</p>}
               </div>
             ))}
           </div>
-        </div>
+        </section>
       )}
     </div>
   );

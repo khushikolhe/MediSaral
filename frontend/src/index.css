@@ -2,36 +2,50 @@
 
 @layer base {
   :root {
+    /* Strict 2-family typography stack: English + Devanagari Hindi */
     --font-sans: "Atkinson Hyperlegible", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
-    --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
     --font-hi: "Noto Sans Devanagari", "Atkinson Hyperlegible", system-ui, sans-serif;
-    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-    /* Healix-Inspired Glacial Blue + Deep Navy Palette */
-    --healix-hero-top: #E3EFFB;
-    --healix-hero-mid: #EFF6FD;
+    /* 3-step body typography scale (+ compact table step for dense clinical grids) */
+    --text-heading: clamp(1.75rem, 3vw, 2.5rem);
+    --text-body: 1rem;
+    --text-sm: 0.875rem;
+    --text-table: 0.8125rem;
+
+    /* Landing Editorial Tokens (Light + Deep Ink + Clinical Cyan) */
+    --ink: #0A0A0A;
+    --ink-soft: #171717;
+    --ink-muted: #52525B;
+    --paper: #FFFFFF;
+    --paper-subtle: #F6F7F9;
+    --paper-border: #E4E7EC;
+    --cyan: #0891B2;
+    --cyan-dark: #0E7490;
+
+    /* Healix Clinical Dashboard Tokens */
+    --healix-sky: #EBF4FC;
+    --healix-bg: #F6FAFE;
     --healix-surface: #FFFFFF;
-    --healix-periwinkle: #B8CBF0;
     --healix-navy: #102347;
     --healix-navy-soft: #243B64;
-    --healix-azure: #257CE2;
-    --healix-azure-bright: #3B9BFF;
-    --healix-cyan: #0891B2;
+    --healix-muted: #4A5B75;
     --healix-hairline: #DCE7F3;
-    --healix-muted: #4B5B76;
     --healix-green: #059669;
     --healix-red: #DC2626;
   }
 
   html {
-    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #F6FAFE;
-    color: var(--healix-navy);
-    -webkit-font-smoothing: antialiased;
+    font-size: var(--text-body);
+    line-height: 1.55;
+    overflow-x: clip;
   }
 
   button,
@@ -42,48 +56,33 @@
   }
 
   :focus-visible {
-    outline: 2px solid #257CE2;
+    outline: 2px solid var(--cyan);
     outline-offset: 2px;
   }
-}
-
-.font-display {
-  font-family: var(--font-serif);
 }
 
 .font-hi {
   font-family: var(--font-hi);
 }
 
-.font-mono-audit {
+.font-mono-span {
   font-family: var(--font-mono);
 }
 
-/* Healix Atmospheric Glacial Hero Backdrop */
-.healix-hero-bg {
-  background:
-    radial-gradient(circle at 62% 38%, rgba(184, 203, 240, 0.42) 0%, rgba(227, 239, 251, 0) 56%),
-    linear-gradient(180deg, #E3EFFB 0%, #F1F7FD 65%, #FFFFFF 100%);
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
-/* Crisp Architectural Surface Cards */
-.healix-card {
-  background-color: #FFFFFF;
-  border: 1px solid #DCE7F3;
+/* Healix airy glacial backdrop for clinical workspace header */
+.healix-header-bg {
+  background: linear-gradient(180deg, #E8F2FC 0%, #F4F9FE 100%);
+}
+
+/* Crisp flush clinical surface */
+.clinical-surface {
+  background-color: var(--healix-surface);
+  border: 1px solid var(--healix-hairline);
   border-radius: 0.75rem;
-  box-shadow: 0 2px 12px -4px rgba(16, 35, 71, 0.05);
-  transition: border-color 160ms ease, box-shadow 160ms ease;
-}
-
-.healix-card-hover:hover {
-  border-color: #BDD2EB;
-  box-shadow: 0 10px 24px -8px rgba(16, 35, 71, 0.1);
-}
-
-.healix-pill {
-  border-radius: 9999px;
-  border: 1px solid #D3E1F0;
-  background-color: rgba(255, 255, 255, 0.88);
 }
 
 .print-break-inside-avoid {
@@ -93,7 +92,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   html {
-    scroll-behavior: auto;
+    scroll-behavior: auto !important;
   }
   *,
   *::before,
@@ -122,7 +121,7 @@
     display: none !important;
   }
 
-  .healix-card {
+  .clinical-surface {
     box-shadow: none !important;
     border-color: #cbd5e1 !important;
   }
